@@ -1,5 +1,5 @@
 /* RevDev: OCR/preview text unlocks Generate (core only trusts Read files).
-   v3 — capture sync + honest error when keys missing */
+   v4 — capture sync + honest error when keys missing */
 (function () {
   "use strict";
 
@@ -52,7 +52,6 @@
     if (genMeta) {
       var current = (genMeta.textContent || "").trim();
       if (/readable file/i.test(current) && !metaLabel) {
-        /* keep */
       } else if (metaLabel) {
         genMeta.textContent = metaLabel;
       } else if (/Read at least one file first/i.test(current) || !current) {
@@ -95,8 +94,8 @@
   window.__revdevSyncGenerateReady = syncGenerateReady;
 
   function install() {
-    if (window.__revdevOcrGenerateGuardV3) return;
-    window.__revdevOcrGenerateGuardV3 = true;
+    if (window.__revdevOcrGenerateGuardV4) return;
+    window.__revdevOcrGenerateGuardV4 = true;
 
     function tick() {
       try {
@@ -144,6 +143,24 @@
         if (src) {
           syncGlobals(src);
           syncGenerateReady();
+        } else {
+          setStatus(
+            "No study text yet. Click Read files, or Run OCR (Local), then try Generate again.",
+            "error"
+          );
+          return;
+        }
+        if (!hasAnyKey()) {
+          setStatus(
+            "Generate needs a free API key. Paste Gemini or Groq under Connect AI (Save), then click Generate again. OCR is free and local; quiz generation uses the AI key.",
+            "error"
+          );
+          try {
+            ev.preventDefault();
+            ev.stopPropagation();
+          } catch (e) {}
+          var keysCard = document.querySelector(".ai-card");
+          if (keysCard) keysCard.scrollIntoView({ behavior: "smooth", block: "center" });
         }
       },
       true
@@ -200,7 +217,7 @@
     tick();
     setTimeout(tick, 500);
     setTimeout(tick, 2000);
-    console.info("RevDev: generate-ready guard v3 (OCR sync + key-aware errors)");
+    console.info("RevDev: generate-ready guard v4 (OCR sync + key-aware errors)");
   }
 
   if (document.readyState === "loading") {
