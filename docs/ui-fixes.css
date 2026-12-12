@@ -1,2 +1,53 @@
 /* RevDev UI fixes — full stylesheet from last known-good commit */
 @import url("https://cdn.jsdelivr.net/gh/Angelos-Brain/RevDev@e0a67654abf1c95efde522a891f0cea1712bf109/docs/ui-fixes.css");
+
+
+/* OCR panel force-visible — free Local Tesseract must stay discoverable */
+.ocr-panel,
+#ocr-panel {
+  display: block !important;
+  visibility: visible !important;
+  margin-top: 1rem;
+  margin-bottom: 0.75rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 12px;
+  background: var(--surface-2, #f8fafc);
+}
+.ocr-panel[hidden] {
+  display: block !important;
+}
+.ocr-banner strong {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+.ocr-banner p {
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+  color: var(--muted, #64748b);
+}
+.ocr-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin: 0.75rem 0;
+  align-items: flex-end;
+}
+.ocr-engine-fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+.ocr-engine-option {
+  display: flex;
+  gap: 0.4rem;
+  align-items: flex-start;
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+}
+.ocr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
