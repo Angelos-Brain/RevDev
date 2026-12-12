@@ -17,3 +17,4 @@ await import("./ocr.js?v=ocr12");
 await import("./per-question-grade.js?v=pq6");
 await import("./generate-ready-guard.js?v=gr2");
 await import("./exam-integrity.js?v=ei3");
+await import("./groq-model-fix.js?v=gm1");
