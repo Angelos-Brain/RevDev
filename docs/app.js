@@ -1,4 +1,4 @@
-/* RevDev loader: load known-good core (upload works) + overlays. Cache-bust v=restore3 */
+/* RevDev loader: load known-good core (upload works) + overlays. Cache-bust v=restore4 */
 async function loadCore() {
   const urls = [
     "./app.core.js?v=restore3",
@@ -33,6 +33,7 @@ await import("./force-full-grade.js?v=fg2");
 await import("./session-persist.js?v=sp13");
 await import("./ocr.js?v=ocr13");
 await import("./per-question-grade.js?v=pq6");
-await import("./generate-ready-guard.js?v=gr2");
+await import("./generate-ready-guard.js?v=gr4");
 await import("./exam-integrity.js?v=ei3");
 await import("./groq-model-fix.js?v=gm2");
+await import("./count-slider-fix.js?v=cs1");
